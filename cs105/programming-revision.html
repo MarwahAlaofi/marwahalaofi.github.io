@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Python &amp; C · Quick revision</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:#24324a;font:16px/1.5 system-ui,sans-serif}header{background:#26365e;color:white;padding:28px max(5%,calc((100% - 1050px)/2))}h1{margin:0;font-size:30px}header p{margin:5px 0 16px;color:#dce5ff}nav{display:flex;gap:8px;flex-wrap:wrap}a{color:inherit}nav a{background:#ffffff20;padding:7px 13px;border-radius:7px;text-decoration:none}main{max-width:1100px;margin:auto;padding:20px}section{margin:0 0 32px;scroll-margin-top:12px}h2{font-size:23px;border-left:5px solid #e4a83c;padding-left:12px}h3{margin:0 0 12px;font-size:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}.topic{background:white;border:1px solid #dfe5ef;border-radius:12px;padding:16px;margin:12px 0}.lane{min-width:0;background:#eff6ff;border:1px solid #c5dcff;border-radius:9px;padding:14px}.lane.c{background:#fff7ed;border-color:#fed7aa}.lang{font-weight:750;color:#2059a5;margin-bottom:10px}.c .lang{color:#9a531b}pre,textarea{font:14px/1.55 ui-monospace,Consolas,monospace;tab-size:4}pre{background:#202b40;color:#e5edff;padding:13px;border-radius:7px;overflow:auto;margin:6px 0 12px}small{font-weight:700;color:#52637d}p{margin:6px 0 12px}textarea{width:100%;min-height:110px;border:1px solid #b9c5d8;border-radius:7px;padding:10px;resize:vertical;background:white;color:#24324a}button{background:#344e86;color:white;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}details{margin-top:10px}summary{cursor:pointer;color:#344e86;font-weight:650}footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:#52637d}@media(max-width:680px){.pair{grid-template-columns:1fr}main{padding:12px}} .pair{margin-bottom:0}.lane{background:#e2f0ff;border-color:#a6c9ed}.lane.c{background:#fff7ed;border-color:#fed7aa}.lang{font-size:18px}pre{background:#14263e;color:#e5edf8}.c pre{background:#182438;color:#edf2fa}.kw{color:#c4a7ff;font-weight:650}.fn{color:#7dd3fc}.str{color:#a7e89d}.num{color:#ffc477}.comment{color:#a6b5c8;font-style:italic}.directive{color:#f3a6c9}.mistake{border-top:1px solid #b6a6b8;padding-top:10px;margin-top:12px}.mistake strong{color:#a52235;font-size:13px}.mistake pre{border-left:3px solid #ec7180;margin-bottom:5px}.mistake p{font-size:13px;margin:0;color:#75263b}.rule{background:#fff;border-radius:8px;padding:12px;border:1px solid #dfe5ef}
+/* Language accents stay outside the code panels. */
+.lane.c{background:#fff7ed;border-color:#f2d5b5;border-top:4px solid #dba56c}.lane:not(.c){background:#eff6ff;border-top:4px solid #83afe2}.lane pre,.lane.c pre{background:#182438;color:#edf2fa;border:1px solid #34445c}.lane .mistake pre{border-left:3px solid #ec7180}.mistake p{line-height:1.55}.lane .lang{margin-bottom:12px}
+.rules{padding-left:20px;margin:8px 0;font-size:14px}.rules li{margin:5px 0}.names{font-size:14px;margin:12px 0 0}
+</style><header><h1>Python &amp; C · Quick revision</h1><p>Three topics. Simple syntax. Short examples.</p><nav><a href="#types">Variables</a><a href="#conditions">Conditional statements</a><a href="#loops">Loop statements</a><a href="practice.html">Practice exercises ↗</a></nav></header><main><p>C examples go inside main(), with #include &lt;stdio.h&gt;. In the syntax templates, statement(s) means one or more instructions. Error snippets assume variables have already been declared where needed.</p><section id="types"><h2>01 · Variables</h2><p class="rule"><b>Python:</b> assign a value without declaring a type. <b>C:</b> declare the variable type before using it.</p><article class="topic"><h3>Variable syntax and naming rules</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code>variable_name = value</code></pre><small>Examples</small><pre><code>age = <span class="num">20</span>
+price = <span class="num">3.14</span></code></pre></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">data_type</span> variable_name = value;</code></pre><small>Examples</small><pre><code><span class="kw">int</span> age = <span class="num">20</span>;
+<span class="kw">float</span> price = <span class="num">3.14</span>;</code></pre></div></div><p class="names"><b>Variable name rules (Python and C):</b> Must start with a letter or underscore (_). No spaces.</p><p class="names"><b>Valid variable names:</b> age, student_age, mark1   <b>Invalid variable names:</b> 1mark (starts with a digit), student age (space).</p></article><article class="topic"><h3>Reading input from the user</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code>variable_name = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"message"</span>))
+variable_name = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"message"</span>))</code></pre><p>input() returns text. Use int() for whole numbers and float() for decimals.</p><small>Example</small><pre><code>age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter age: "</span>))
+price = <span class="fn">float</span>(<span class="fn">input</span>(<span class="str">"Enter price: "</span>))</code></pre></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">data_type</span> variable_name;
+<span class="fn">scanf</span>(<span class="str">"format_specifier"</span>, &amp;variable_name);</code></pre><p>Declare the variable first. Use %d for int, %f for float, and &amp; before the variable name.</p><small>Example</small><pre><code><span class="kw">int</span> age;
+<span class="kw">float</span> price;
+<span class="fn">printf</span>(<span class="str">"Enter age: "</span>);
+<span class="fn">scanf</span>(<span class="str">"%d"</span>, &amp;age);
+<span class="fn">printf</span>(<span class="str">"Enter price: "</span>);
+<span class="fn">scanf</span>(<span class="str">"%f"</span>, &amp;price);</code></pre></div></div></article></section><section id="conditions"><h2>02 · Conditional statements</h2><article class="topic"><h3>if statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code><span class="kw">if</span> condition:
+    statement(s)</code></pre><small>Example</small><pre><code>age = <span class="num">20</span>
+<span class="kw">if</span> age &gt;= <span class="num">18</span>:
+    <span class="fn">print</span>(<span class="str">"Adult"</span>)</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> age &gt;= <span class="num">18</span>
+<span class="fn">print</span>(<span class="str">"Adult"</span>)</code></pre><p>Two errors: add a colon (:) after the condition and indent print by four spaces.</p></div></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">if</span> (condition) {
+    statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">int</span> age = <span class="num">20</span>;
+<span class="kw">if</span> (age &gt;= <span class="num">18</span>) {
+    <span class="fn">printf</span>(<span class="str">"Adult\n"</span>);
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> (age &gt;= <span class="num">18</span>); {
+    <span class="fn">printf</span>(<span class="str">"Adult\n"</span>);
+}</code></pre><p>Remove the semicolon after the condition; it makes the if body empty and the block runs unconditionally.</p></div></div></div></article><article class="topic"><h3>if...else statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code><span class="kw">if</span> condition:
+    statement(s)
+<span class="kw">else</span>:
+    statement(s)</code></pre><small>Example</small><pre><code>score = <span class="num">45</span>
+<span class="kw">if</span> score &gt;= <span class="num">50</span>:
+    <span class="fn">print</span>(<span class="str">"Pass"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Fail"</span>)</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> score &gt;= <span class="num">50</span>:
+    <span class="fn">print</span>(<span class="str">"Pass"</span>)
+<span class="kw">else</span>
+<span class="fn">print</span>(<span class="str">"Fail"</span>)</code></pre><p>Two errors: add a colon after else and indent print by four spaces.</p></div></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">if</span> (condition) {
+    statement(s);
+} <span class="kw">else</span> {
+    statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">int</span> score = <span class="num">45</span>;
+<span class="kw">if</span> (score &gt;= <span class="num">50</span>) {
+    <span class="fn">printf</span>(<span class="str">"Pass\n"</span>);
+} <span class="kw">else</span> {
+    <span class="fn">printf</span>(<span class="str">"Fail\n"</span>);
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> (score &gt;= <span class="num">50</span>) {
+    <span class="fn">printf</span>(<span class="str">"Pass\n"</span>);
+} <span class="kw">else</span> (score &lt; <span class="num">50</span>) {
+    <span class="fn">printf</span>(<span class="str">"Fail\n"</span>);
+}</code></pre><p>Remove (score &lt; 50) after else. Use else without a condition.</p></div></div></div></article><article class="topic"><h3>if...elif...else / if...else if...else statements</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code><span class="kw">if</span> condition1:
+    statement(s)
+<span class="kw">elif</span> condition2:
+    statement(s)
+<span class="kw">else</span>:
+    statement(s)</code></pre><small>Example</small><pre><code>marks = <span class="num">75</span>
+<span class="kw">if</span> marks &gt;= <span class="num">90</span>:
+    <span class="fn">print</span>(<span class="str">"A"</span>)
+<span class="kw">elif</span> marks &gt;= <span class="num">70</span>:
+    <span class="fn">print</span>(<span class="str">"B"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"C"</span>)</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> marks &gt;= <span class="num">90</span>:
+    <span class="fn">print</span>(<span class="str">"A"</span>)
+<span class="kw">else</span> <span class="kw">if</span> marks &gt;= <span class="num">70</span>:
+    <span class="fn">print</span>(<span class="str">"B"</span>)</code></pre><p>Replace else if with elif.</p></div></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">if</span> (condition1) {
+    statement(s);
+} <span class="kw">else</span> <span class="kw">if</span> (condition2) {
+    statement(s);
+} <span class="kw">else</span> {
+    statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">int</span> marks = <span class="num">75</span>;
+<span class="kw">if</span> (marks &gt;= <span class="num">90</span>) {
+    <span class="fn">printf</span>(<span class="str">"A\n"</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (marks &gt;= <span class="num">70</span>) {
+    <span class="fn">printf</span>(<span class="str">"B\n"</span>);
+} <span class="kw">else</span> {
+    <span class="fn">printf</span>(<span class="str">"C\n"</span>);
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">if</span> (marks &gt;= <span class="num">90</span>) {
+    <span class="fn">printf</span>(<span class="str">"A\n"</span>);
+} <span class="kw">elif</span> (marks &gt;= <span class="num">70</span>) {
+    <span class="fn">printf</span>(<span class="str">"B\n"</span>);
+}</code></pre><p>Replace elif with else if.</p></div></div></div></article><article class="topic"><h3>switch statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><p>Use if / elif / else in Python.</p></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">switch</span> (value) {
+    <span class="kw">case</span> <span class="num">1</span>:
+        statement(s);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">int</span> day = <span class="num">1</span>;
+<span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="num">1</span>:
+        <span class="fn">printf</span>(<span class="str">"Monday\n"</span>);
+        <span class="kw">break</span>;
+    <span class="kw">default</span>:
+        <span class="fn">printf</span>(<span class="str">"Other\n"</span>);
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">switch</span> (day) {
+    <span class="kw">case</span> <span class="num">1</span>:
+        <span class="fn">printf</span>(<span class="str">"Monday\n"</span>);
+    <span class="kw">default</span>:
+        <span class="fn">printf</span>(<span class="str">"Other\n"</span>);
+}</code></pre><p>Missing break; after the first printf. For day = 1, both messages print.</p></div></div></div></article><article class="topic" id="grade-exercise"><h3>Practice · Letter grade calculator</h3><p>Write a program in both languages that reads an integer score (0–100) from the user and displays its letter grade using conditional statements.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><span class="rule" style="padding:6px 12px"><b>A</b> · 90–100</span><span class="rule" style="padding:6px 12px"><b>B</b> · 80–89</span><span class="rule" style="padding:6px 12px"><b>C</b> · 70–79</span><span class="rule" style="padding:6px 12px"><b>D</b> · 60–69</span><span class="rule" style="padding:6px 12px"><b>F</b> · 0–59</span></div><small>Example input and output</small><pre>Enter your score: 87
+Your grade is: B</pre><div class="pair"><div class="lane"><div class="lang">Python</div><label for="grade-Python"><small>Write your program</small></label><textarea id="grade-Python" spellcheck="false" style="min-height:220px" placeholder="Write your code here..."></textarea><details><summary>Show model solution</summary><pre><code>score = <span class="kw">int</span>(<span class="fn">input</span>(<span class="str">&quot;Enter your score: &quot;</span>))
+<span class="kw">if</span> score &gt;= <span class="num">90</span>:
+    grade = <span class="str">&quot;A&quot;</span>
+<span class="kw">elif</span> score &gt;= <span class="num">80</span>:
+    grade = <span class="str">&quot;B&quot;</span>
+<span class="kw">elif</span> score &gt;= <span class="num">70</span>:
+    grade = <span class="str">&quot;C&quot;</span>
+<span class="kw">elif</span> score &gt;= <span class="num">60</span>:
+    grade = <span class="str">&quot;D&quot;</span>
+<span class="kw">else</span>:
+    grade = <span class="str">&quot;F&quot;</span>
+<span class="fn">print</span>(<span class="str">&quot;Your grade is:&quot;</span>, grade)</code></pre></details></div><div class="lane c"><div class="lang">C</div><label for="grade-C"><small>Write your program</small></label><textarea id="grade-C" spellcheck="false" style="min-height:220px" placeholder="Write your code here..."></textarea><details><summary>Show model solution</summary><pre><code><span class="directive">#include &lt;stdio.h&gt;</span>
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">int</span> score;
+    <span class="fn">printf</span>(<span class="str">&quot;Enter your score: &quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score);
+    <span class="kw">if</span> (score &gt;= <span class="num">90</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;Your grade is: A\n&quot;</span>);
+    } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="num">80</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;Your grade is: B\n&quot;</span>);
+    } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="num">70</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;Your grade is: C\n&quot;</span>);
+    } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="num">60</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;Your grade is: D\n&quot;</span>);
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="str">&quot;Your grade is: F\n&quot;</span>);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></details></div></div></article></section><section id="loops"><h2>03 · Loop statements</h2><article class="topic"><h3>for loop statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(start, stop):
+    statement(s)</code></pre><small>Example</small><pre><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">4</span>):
+    <span class="fn">print</span>(i)</code></pre><p>Stops before 4.</p><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">3</span>):
+    <span class="fn">print</span>(i)</code></pre><p>Wrong stop value for printing 1–3. Use range(1, 4).</p></div></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">for</span> (initialization; condition; update) {
+    statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">3</span>; i++) {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; <span class="num">3</span>; i++) {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}</code></pre><p>Wrong condition for printing 1–3. Use i &lt;= 3.</p></div></div></div></article><article class="topic"><h3>while loop statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><small>Syntax</small><pre><code><span class="kw">while</span> condition:
+    statement(s)</code></pre><small>Example</small><pre><code>i = <span class="num">1</span>
+<span class="kw">while</span> i &lt;= <span class="num">3</span>:
+    <span class="fn">print</span>(i)
+    i += <span class="num">1</span></code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code>i = <span class="num">1</span>
+<span class="kw">while</span> i &lt;= <span class="num">3</span>:
+    <span class="fn">print</span>(i)</code></pre><p>Missing i += 1 inside the loop; it never ends.</p></div></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">while</span> (condition) {
+    statement(s);
+}</code></pre><small>Example</small><pre><code><span class="kw">int</span> i = <span class="num">1</span>;
+<span class="kw">while</span> (i &lt;= <span class="num">3</span>) {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+    i++;
+}</code></pre><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">int</span> i = <span class="num">1</span>;
+<span class="kw">while</span> (i &lt;= <span class="num">3</span>) {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+}</code></pre><p>Missing i++; inside the loop; it never ends.</p></div></div></div></article><article class="topic"><h3>do...while loop statement</h3><div class="pair"><div class="lane"><div class="lang">Python</div><p>No do...while statement in Python.</p></div><div class="lane c"><div class="lang">C</div><small>Syntax</small><pre><code><span class="kw">do</span> {
+    statement(s);
+} <span class="kw">while</span> (condition);</code></pre><small>Example</small><pre><code><span class="kw">int</span> i = <span class="num">1</span>;
+<span class="kw">do</span> {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+    i++;
+} <span class="kw">while</span> (i &lt;= <span class="num">3</span>);</code></pre><p>Runs at least once.</p><div class="mistake"><strong>✗ Common error</strong><pre><code><span class="kw">int</span> i = <span class="num">1</span>;
+<span class="kw">do</span> {
+    <span class="fn">printf</span>(<span class="str">"%d\n"</span>, i);
+    i++;
+} <span class="kw">while</span> (i &lt;= <span class="num">3</span>)</code></pre><p>Missing semicolon after while (i &lt;= 3).</p></div></div></div></article></section></main><footer>Python &amp; C · Introductory programming</footer></html>
